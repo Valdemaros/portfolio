@@ -11,14 +11,13 @@ section.text-lg.text-black.py-2
   .container.mx-auto.px-4.text-center
     h1.italic.underline.mb-2 Для кого: бизнесмена, предпринемателя, директора, руководителя любого уровня
 
-section.bg-sky-100.py-20
+section.bg-sky-100.py-15
   div class="max-w-[890px] mx-auto px-4"
-    .flex.flex-wrap.justify-center.gap-x-8.gap-y-3.text-xl.text-center
+    .flex.flex-wrap.justify-center.gap-x-8.gap-y-2.text-xl.text-center
       - @categories.each do |category|
-          span.underline
+        = link_to projects_path
+          span.font-light.underline
             = category.name
-
-
 
 section.text-center.py-8
   div class="max-w-[890px] mx-auto px-4"
@@ -39,14 +38,14 @@ section.py-8
     .text-center.mt-8
       = link_to "Все проекты →", projects_path, class: "text-red-600 hover:text-red-700"
 
-section.py-20
-  div class="max-w-[890px] mx-auto px-4"
+section.bg-stone-50.py-20
+  div class="max-w-[840px] mx-auto px-4"
     h1.text-4xl.font-light.text-center.pb-3 Технологии
-    hr.border-t.border-gray-300.mt-2V
+    hr.border-t.border-gray-300.mt-2
     .grid.flex.flex-cols-2.md:grid-cols-2.lg:grid-cols-4.gap-6.mt-5
       - @technologies.each do |technology|
         div
           span
-            = image_tag technology.icon, class: "object-contain max-h-[80px] max-w-[130px] rounded-lg border p-1"
-          span.underline
+            = image_tag technology.icon, class: "text-crobject-contain max-h-[80px] max-w-[130px] rounded-lg border p-1"
+          span.underline.text-lg.text-center.font-light
             = technology.name
